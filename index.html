@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>East Avenue Barber Shop | Livermore, CA</title>
+<meta name="description" content="Barber shop at 862 Hillcrest Ave, Livermore. Haircuts and beard trims.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;900&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Colors ===== */
+:root{color-scheme:light;--bg:#eef2f3;--card:#fff;--ink:#14233b;--red:#b3262d;--board:#14233b;--line:#14233b22}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1828;--card:#16253d;--ink:#e8eef2;--red:#e8686d;--board:#1b2c48;--line:#e8eef22a}
+/* ===== Basics ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--ink);font:1.1rem/1.7 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:.95;font-weight:900}
+h1{font-size:clamp(4rem,13vw,9.5rem)}
+h2{font-size:clamp(2.6rem,6vw,4rem);margin-bottom:1rem}
+h3{font-size:1.8rem;margin-bottom:.4rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1100px;margin:auto;padding:0 1.5rem}
+section{padding-block:6.5rem;border-bottom:1px solid var(--line)}
+.intro{max-width:52ch;margin-bottom:2.5rem}
+.pole{height:18px;background:repeating-linear-gradient(135deg,#b3262d 0 22px,#fff 22px 44px,#1f4e9c 44px 66px,#fff 66px 88px)}
+/* ===== Navigation and buttons ===== */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:1.75rem;padding-block:1rem;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;font-weight:700}
+.btn{display:inline-block;padding:.8rem 1.5rem;margin:0 .6rem .8rem 0;border:2px solid var(--red);font:700 1rem "Source Sans 3",system-ui,sans-serif;text-decoration:none;color:var(--ink);background:transparent;cursor:pointer}
+.btn.main{background:#b3262d;border-color:#b3262d;color:#fff}
+.lead{font-size:1.4rem;max-width:36ch;margin:1.5rem 0 2rem}
+#status{font-weight:700;margin-top:1rem}
+select{font:inherit;padding:.7rem;margin:0 .6rem 1rem 0;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+/* ===== Cards, board, schedule ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+.card{background:var(--card);border:1px solid var(--line);padding:1.75rem}
+.board{background:var(--board);color:#f7f9fa;padding:2.5rem clamp(1.25rem,5vw,3.5rem);border:8px double #f7f9fa}
+#request{font-size:1.4rem;margin:.5rem 0 1rem}
+.board .btn{color:#fff}
+.scroll{overflow-x:auto;margin-top:3rem}
+table{width:100%;border-collapse:collapse}
+td,th{padding:.8rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+tr.now,.working{background:#b3262d;color:#fff}
+/* ===== Photos ===== */
+.slot{position:relative;aspect-ratio:4/3;border:3px dashed var(--red);display:grid;place-items:center;text-align:center;padding:1rem;overflow:hidden}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--card);z-index:1}
+.logo{width:170px;aspect-ratio:1;margin-bottom:2rem;padding:.5rem}
+.logo img{object-fit:contain}
+.card .slot{aspect-ratio:1;margin-bottom:1.25rem}
+#photos img{cursor:zoom-in}
+dialog{margin:auto;border:0;background:none;max-width:92vw}
+dialog img{max-width:90vw;max-height:80vh;display:block}
+dialog::backdrop{background:#000d}
+/* ===== Questions, map, footer ===== */
+details{background:var(--card);border:1px solid var(--line);padding:1.1rem 1.4rem;margin-bottom:1rem}
+summary{font-weight:700;cursor:pointer}
+iframe{width:100%;height:360px;border:0}
+footer{padding:3rem 0 6rem;text-align:center}
+.call{display:none}
+@media(max-width:600px){.call{display:block;position:fixed;bottom:0;left:0;right:0;z-index:6;background:#b3262d;color:#fff;text-align:center;padding:1rem;font-weight:700;text-decoration:none}}
+</style>
+</head>
+<body>
+<div class="pole" aria-hidden="true"></div>
+<nav aria-label="Main"><div class="wrap">
+  <a href="#top">Home</a><a href="#request-section">Your cut</a><a href="#barbers">Barbers</a><a href="#gallery">Gallery</a><a href="#hours">Hours</a><a href="#questions">Questions</a><a href="#visit">Visit</a>
+  <button class="btn" id="theme" type="button">Light / dark</button>
+</div></nav>
+
+<main class="wrap">
+  <section id="top">
+    <figure class="slot logo"><img src="logo.png" alt="Shop logo" onerror="this.remove()"><figcaption>Shop logo<br>Add logo.png</figcaption></figure>
+    <h1>East Avenue Barber Shop</h1>
+    <p class="lead">Haircuts and beard trims on Hillcrest Avenue in Livermore.</p>
+    <a class="btn main" href="tel:+19254430377">Call (925) 443-0377</a>
+    <a class="btn" href="#barbers">See who’s working</a>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section id="request-section">
+    <h2>Plan your cut</h2>
+    <p class="intro">Choose what you want, then show it to your barber.</p>
+    <select id="sides" aria-label="Sides"><option>Short sides</option><option>Skin fade on the sides</option><option>Tapered sides</option><option>Longer sides</option></select>
+    <select id="topcut" aria-label="Top"><option>a little off the top</option><option>a short top</option><option>the top left long</option></select>
+    <select id="beard" aria-label="Beard"><option>no beard work</option><option>a beard trim</option></select>
+    <div class="board">
+      <p id="request" aria-live="polite"></p>
+      <button class="btn" id="copy" type="button">Copy my request</button>
+    </div>
+  </section>
+
+  <section id="barbers">
+    <h2>Our barbers</h2>
+    <p class="intro">Who is scheduled, and when.</p>
+    <div class="grid" id="team"></div>
+    <div class="scroll"><table id="schedule"></table></div>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <p class="intro">Tap a photo to see it larger.</p>
+    <div class="grid" id="photos"></div>
+  </section>
+
+  <section id="hours">
+    <h2>Opening hours</h2>
+    <p class="intro">Today is highlighted.</p>
+    <table id="table"></table>
+  </section>
+
+  <section id="questions">
+    <h2>Questions</h2>
+    <details><summary>Do I need an appointment?</summary><p>It has been described as first come, first served. Call to check.</p></details>
+    <details><summary>How long does a cut take?</summary><p>Allow about half an hour, plus any wait.</p></details>
+    <details><summary>How should I pay?</summary><p>Bring cash, or ask about other options when you call.</p></details>
+  </section>
+
+  <section id="visit">
+    <h2>Visit us</h2>
+    <p class="intro">862 Hillcrest Ave, Livermore, CA 94550</p>
+    <a class="btn main" href="https://www.google.com/maps/search/?api=1&query=862+Hillcrest+Ave+Livermore+CA+94550">Get directions</a>
+    <iframe title="Map to the shop" loading="lazy" src="https://www.google.com/maps?q=862+Hillcrest+Ave,+Livermore,+CA+94550&output=embed"></iframe>
+  </section>
+</main>
+
+<dialog id="viewer"><img alt=""><form method="dialog"><button class="btn main">Close</button></form></dialog>
+<div class="pole" aria-hidden="true"></div>
+<footer>East Avenue Barber Shop · <a href="tel:+19254430377">(925) 443-0377</a> · <a href="#top">Back to top</a></footer>
+<a class="call" href="tel:+19254430377">Call the shop</a>
+
+<script>
+/* ===== EDIT SHOP HOURS (24-hour clock, 17.5 = 5:30 pm, null = closed) ===== */
+const hours = { Mon:null, Tue:[9,17.5], Wed:[9,17.5], Thu:[9,17.5], Fri:[9,17.5], Sat:[8.5,16], Sun:null };
+
+/* ===== EDIT BARBERS. These are placeholders. ===== */
+const barbers = [
+  { name:"Barber 1", photo:"barber1.jpg", days:["Tue","Wed","Thu","Fri"], hours:"9 am to 5:30 pm" },
+  { name:"Barber 2", photo:"barber2.jpg", days:["Wed","Fri","Sat"],       hours:"9 am to 4 pm" },
+  { name:"Barber 3", photo:"barber3.jpg", days:["Tue","Thu","Sat"],       hours:"10 am to 4 pm" }
+];
+
+const $ = id => document.getElementById(id);
+const week = Object.keys(hours);
+const clock = t => `${Math.floor(t) % 12 || 12}${t % 1 ? ":30" : ""} ${t < 12 ? "am" : "pm"}`;
+
+function californiaNow() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+    timeZone:"America/Los_Angeles", weekday:"short", hour:"numeric", minute:"numeric", hourCycle:"h23"
+  }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { day:p.weekday, time:+p.hour + p.minute / 60 };
+}
+const today = californiaNow().day;
+
+/* Open now, with a countdown to closing */
+function updateStatus() {
+  const { day, time } = californiaNow();
+  const h = hours[day];
+  let text = "Closed right now";
+  if (h && time >= h[0] && time < h[1]) {
+    const mins = Math.round((h[1] - time) * 60);
+    text = `Open now. Closes in ${Math.floor(mins / 60)} hr ${mins % 60} min`;
+  } else if (h && time < h[0]) {
+    text = `Opens today at ${clock(h[0])}`;
+  }
+  $("status").textContent = text;
+}
+updateStatus();
+setInterval(updateStatus, 60000);
+
+$("table").innerHTML = week.map(d => `<tr class="${d === today ? "now" : ""}"><td>${d}</td><td>${hours[d] ? clock(hours[d][0]) + " to " + clock(hours[d][1]) : "Closed"}</td></tr>`).join("");
+
+const slot = (file, label) =>
+  `<figure class="slot"><img src="${file}" alt="${label}" onerror="this.remove()"><figcaption>${label}<br>Add ${file}</figcaption></figure>`;
+
+/* Barber cards and weekly chart */
+$("team").innerHTML = barbers.map(b => `<article class="card">${slot(b.photo, b.name)}<h3>${b.name}</h3>
+  <p>${b.days.join(", ")}</p><p>${b.hours}</p><p><b>${b.days.includes(today) ? "Scheduled today" : "Off today"}</b></p></article>`).join("");
+
+$("schedule").innerHTML = `<tr><th>Barber</th>${week.map(d => `<th>${d}</th>`).join("")}</tr>` +
+  barbers.map(b => `<tr><th>${b.name}</th>${week.map(d => b.days.includes(d) ? '<td class="working">In</td>' : "<td>Off</td>").join("")}</tr>`).join("");
+
+/* Haircut request builder */
+function buildRequest() {
+  $("request").textContent = `${$("sides").value}, ${$("topcut").value}, and ${$("beard").value}.`;
+  $("copy").textContent = "Copy my request";
+}
+["sides","topcut","beard"].forEach(id => $(id).onchange = buildRequest);
+buildRequest();
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText($("request").textContent); $("copy").textContent = "Copied"; }
+  catch { $("copy").textContent = "Couldn’t copy"; }
+};
+
+/* Gallery */
+$("photos").innerHTML = ["Shop front","Inside the shop","The chair","A recent haircut","A beard trim","The team"]
+  .map((label, i) => slot(`photo${i + 1}.jpg`, label)).join("");
+$("photos").onclick = e => {
+  if (e.target.tagName !== "IMG") return;
+  const big = $("viewer").querySelector("img");
+  big.src = e.target.src; big.alt = e.target.alt;
+  $("viewer").showModal();
+};
+
+/* Light and dark */
+$("theme").onclick = () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+};
+</script>
+</body>
+</html>
